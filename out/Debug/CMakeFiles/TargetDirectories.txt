@@ -1,0 +1,3 @@
+/mnt/sat/Work/Personal/c++ games/snake/out/Debug/CMakeFiles/snake.dir
+/mnt/sat/Work/Personal/c++ games/snake/out/Debug/CMakeFiles/edit_cache.dir
+/mnt/sat/Work/Personal/c++ games/snake/out/Debug/CMakeFiles/rebuild_cache.dir
