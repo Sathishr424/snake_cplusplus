@@ -11,14 +11,14 @@ APP::APP(int width, int height, const char *name, Config config) {
   window = SDL_CreateWindow(name, width, height, SDL_WINDOW_RESIZABLE);
   renderer = SDL_CreateRenderer(window, nullptr);
 
-  rows = width / config.snakeSize;
-  cols = height / config.snakeSize;
+  rows = height / config.snakeSize;
+  cols = width / config.snakeSize;
 
-  int remRow = width - rows * config.snakeSize;
   int remCol = width - cols * config.snakeSize;
+  int remRow = height - rows * config.snakeSize;
 
-  xPadding = remRow / 2;
-  yPadding = remCol / 2;
+  xPadding = remCol / 2;
+  yPadding = remRow / 2;
 
   resetGame();
 }
@@ -45,7 +45,7 @@ void APP::randomizeFoodPos() {
   for (int i = 0; i < rows; i++) {
     for (int j = 0; j < cols; j++) {
       if (free[i][j] == 0) {
-        can.push_back({i, j});
+        can.push_back({j, i});
       }
     }
   }
@@ -56,6 +56,7 @@ void APP::randomizeFoodPos() {
 
   foodPos = can[randomPos];
 }
+
 void APP::resetGame() {
   snakeStack.clear();
   paused = true;
@@ -67,13 +68,28 @@ void APP::initiateGameOver() {
   resetGame(); 
 }
 
+bool APP::checkBodyCollision(Vec2 newPos) {
+  for (Vec2 &pos: snakeStack) {
+    if (pos.x == newPos.x && pos.y == newPos.y) return true;
+  }
+  return false;
+}
+
 void APP::initateMoveMevement(int x, int y) {
   Vec2 lastPos = snakeStack.back();
-  lastPos.x += x;
-  lastPos.y += y;
 
-  if (lastPos.x < 0 || lastPos.x >= rows || lastPos.y < 0 ||
-      lastPos.y >= cols) {
+  if (canGoThroughWalls) {
+    // Go through walls and comeback on opposite side
+    lastPos.x = (lastPos.x + x + cols) % cols;
+    lastPos.y = (lastPos.y + y + rows) % rows;
+  } else {
+    // Gameover on wall collision
+    lastPos.x += x;
+    lastPos.y += y;
+  }
+
+  if ((!canGoThroughWalls && (lastPos.x < 0 || lastPos.x >= cols || lastPos.y < 0 ||
+      lastPos.y >= rows)) || checkBodyCollision(lastPos)) {
     initiateGameOver();
     return;
   }

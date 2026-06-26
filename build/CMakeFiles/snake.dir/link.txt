@@ -1,1 +1,1 @@
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/snake.dir/link.d CMakeFiles/snake.dir/main.cpp.o CMakeFiles/snake.dir/src/App.cpp.o -o snake  /usr/lib64/libSDL3.so.0.2.24
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/snake.dir/link.d CMakeFiles/snake.dir/main.cpp.o CMakeFiles/snake.dir/src/App.cpp.o -o snake  /usr/lib64/libSDL3.so.0.4.10

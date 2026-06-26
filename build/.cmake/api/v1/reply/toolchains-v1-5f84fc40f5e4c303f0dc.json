@@ -10,13 +10,13 @@
 				{
 					"includeDirectories" : 
 					[
-						"/usr/lib/gcc/x86_64-redhat-linux/15/include",
+						"/usr/lib/gcc/x86_64-redhat-linux/16/include",
 						"/usr/local/include",
 						"/usr/include"
 					],
 					"linkDirectories" : 
 					[
-						"/usr/lib/gcc/x86_64-redhat-linux/15",
+						"/usr/lib/gcc/x86_64-redhat-linux/16",
 						"/usr/lib64",
 						"/lib64",
 						"/usr/lib",
@@ -26,14 +26,15 @@
 					"linkLibraries" : 
 					[
 						"gcc",
-						"gcc_s",
+						"gcc_s_asneeded",
+						"atomic_asneeded",
 						"c",
 						"gcc",
-						"gcc_s"
+						"gcc_s_asneeded"
 					]
 				},
 				"path" : "/usr/bin/cc",
-				"version" : "15.2.1"
+				"version" : "16.1.1"
 			},
 			"language" : "C",
 			"sourceFileExtensions" : 
@@ -50,16 +51,16 @@
 				{
 					"includeDirectories" : 
 					[
-						"/usr/include/c++/15",
-						"/usr/include/c++/15/x86_64-redhat-linux",
-						"/usr/include/c++/15/backward",
-						"/usr/lib/gcc/x86_64-redhat-linux/15/include",
+						"/usr/include/c++/16",
+						"/usr/include/c++/16/x86_64-redhat-linux",
+						"/usr/include/c++/16/backward",
+						"/usr/lib/gcc/x86_64-redhat-linux/16/include",
 						"/usr/local/include",
 						"/usr/include"
 					],
 					"linkDirectories" : 
 					[
-						"/usr/lib/gcc/x86_64-redhat-linux/15",
+						"/usr/lib/gcc/x86_64-redhat-linux/16",
 						"/usr/lib64",
 						"/lib64",
 						"/usr/lib",
@@ -72,13 +73,14 @@
 						"m",
 						"gcc_s",
 						"gcc",
+						"atomic_asneeded",
 						"c",
 						"gcc_s",
 						"gcc"
 					]
 				},
 				"path" : "/usr/bin/c++",
-				"version" : "15.2.1"
+				"version" : "16.1.1"
 			},
 			"language" : "CXX",
 			"sourceFileExtensions" : 
@@ -103,6 +105,6 @@
 	"version" : 
 	{
 		"major" : 1,
-		"minor" : 0
+		"minor" : 1
 	}
 }

@@ -1,6 +1,7 @@
 #ifndef APP_H
 #define APP_H
 
+#include <iostream>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_render.h>
 #include <deque>
@@ -30,6 +31,7 @@ public:
   SDL_Event e;
   Config config;
   bool paused = true;
+  bool canGoThroughWalls = true;
   Vec2 foodPos;
   int rows, cols;
   int xPadding, yPadding;
@@ -49,6 +51,8 @@ public:
   void initiateGameOver();
 
   void initateMoveMevement(int x, int y);
+
+  bool checkBodyCollision(Vec2 newPos);
 
   void moveSnake();
 

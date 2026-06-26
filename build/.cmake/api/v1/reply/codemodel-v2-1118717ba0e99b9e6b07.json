@@ -2,11 +2,33 @@
 	"configurations" : 
 	[
 		{
+			"abstractTargets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "SDL3::Headers::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-SDL3__Headers-a2fe422c23d105e7fb3b.json",
+					"name" : "SDL3::Headers",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "SDL3::SDL3-shared::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-SDL3__SDL3-shared-e94e72f421668311617f.json",
+					"name" : "SDL3::SDL3-shared",
+					"projectIndex" : 0
+				}
+			],
 			"directories" : 
 			[
 				{
+					"abstractTargetIndexes" : 
+					[
+						0,
+						1
+					],
 					"build" : ".",
-					"jsonFile" : "directory-.-f5ebdc15457944623624.json",
+					"jsonFile" : "directory-.-fd6451d79dc282e2f566.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.21"
@@ -23,6 +45,11 @@
 			"projects" : 
 			[
 				{
+					"abstractTargetIndexes" : 
+					[
+						0,
+						1
+					],
 					"directoryIndexes" : 
 					[
 						0
@@ -39,7 +66,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "snake::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-snake-9292de5a2015f5a187ce.json",
+					"jsonFile" : "target-snake-af6f71a27d9dd889ebb1.json",
 					"name" : "snake",
 					"projectIndex" : 0
 				}
@@ -55,6 +82,6 @@
 	"version" : 
 	{
 		"major" : 2,
-		"minor" : 7
+		"minor" : 10
 	}
 }
