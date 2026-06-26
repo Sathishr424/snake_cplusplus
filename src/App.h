@@ -1,7 +1,6 @@
 #ifndef APP_H
 #define APP_H
 
-#include <iostream>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_render.h>
 #include <deque>
