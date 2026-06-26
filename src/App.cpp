@@ -4,7 +4,7 @@
 #include <random>
 #include <vector>
 
-const int frames = 60;
+const int frames = 65;
 
 APP::APP(int width, int height, const char *name, Config config) {
   this->config = config;
@@ -29,7 +29,7 @@ int getRandomInt(int min, int max) {
   static random_device rd;
   static mt19937 gen(rd());
 
-  uniform_int_distribution<int> dist(min, max);
+  uniform_int_distribution<int> dist(min, max-1);
   return dist(gen);
 }
 
@@ -175,6 +175,7 @@ void APP::render() {
     SDL_SetRenderDrawColor(renderer, 0, 200, 255, 255);
 
     renderSnake();
+    SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
     renderFood();
 
     SDL_RenderPresent(renderer);
